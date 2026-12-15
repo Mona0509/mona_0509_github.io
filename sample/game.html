@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>作成したゲームの概要について | ポートフォリオ</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 17L11 8L18 13H22L29 8L31 17C32.5 19.5 33 22 33 24.5C33 30.5 27.5 34 20 34C12.5 34 7 30.5 7 24.5C7 22 7.5 19.5 9 17Z" fill="white"/>
+            <circle cx="15.5" cy="22.5" r="2" fill="#b45309"/>
+            <circle cx="24.5" cy="22.5" r="2" fill="#b45309"/>
+            <path d="M18.5 25.5H21.5L20 27.2L18.5 25.5Z" fill="#ec4899"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">MY PORTFOLIO</span>
+          <span class="brand-sub">Game &amp; Software Creator</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="メニューを開く">
+        メニュー
+      </button>
+      <span class="header-page-label">PAGE 02 / 03 — 作成したゲームの概要</span>
+    </div>
+  </header>
+
+  <div class="page-shell">
+    <aside class="side-nav" data-side-nav aria-label="左サイドナビゲーション">
+      <div class="side-nav-group">
+        <p class="side-nav-heading">ページ移動</p>
+        <a href="index.html" class="side-link">1. 自己紹介や学歴など</a>
+        <a href="games.html" class="side-link is-active">2. 作成したゲームの概要</a>
+        <a href="hobbies.html" class="side-link">3. 趣味・好きなゲーム</a>
+      </div>
+      <div class="side-nav-group">
+        <p class="side-nav-heading">このページ内の項目</p>
+        <a href="#games-list-heading" class="side-sublink">作成したゲーム一覧</a>
+      </div>
+    </aside>
+
+    <main class="page-main">
+      <section class="page-hero">
+        <span class="page-badge">PAGE 02 / 03</span>
+        <h1 class="page-title">作成したゲームの概要について</h1>
+        <p class="page-lead">
+          制作したゲーム作品のタイトル、内容概要、自分がかかわった箇所、苦労したポイント、プレイ画像・動画、Webプレイリンクを掲載できます。
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="games-list-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="games-list-heading" class="section-title">作成したゲーム一覧</h2>
+            <p class="section-note">「＋ ゲームを追加する」ボタンから追加・編集できるほか、HTML内に直接追記することもできます。</p>
+          </div>
+          <button type="button" class="btn-launch" style="flex: 0 0 auto;" data-open-game-editor>＋ ゲームを追加する</button>
+        </div>
+
+        <!-- ゲーム追加・編集フォーム（初期状態は非表示） -->
+        <div class="card game-editor-card" data-game-editor hidden>
+          <div class="section-header">
+            <h3 class="section-title" data-editor-heading>新しいゲームを追加</h3>
+            <button type="button" class="btn-ghost" data-close-game-editor>閉じる ✕</button>
+          </div>
+
+          <form class="game-editor-form" data-game-form>
+            <input type="hidden" data-field="id">
+            <div class="form-grid">
+              <label class="form-field">
+                <span>ゲームタイトル（必須）</span>
+                <input type="text" required placeholder="例：Cat Dash" data-field="title">
+              </label>
+              <label class="form-field">
+                <span>使用技術・制作形態タグ（カンマ区切り）</span>
+                <input type="text" placeholder="例：Unity / C#, 個人制作, 制作期間：2ヶ月" data-field="tags">
+              </label>
+            </div>
+
+            <label class="form-field">
+              <span>ゲーム内容概要</span>
+              <textarea rows="3" placeholder="ゲームのルールや特徴を記入" data-field="overview"></textarea>
+            </label>
+
+            <label class="form-field">
+              <span>自分がかかわったところ（改行ごとに箇条書き）</span>
+              <textarea rows="3" placeholder="例：プレイヤーの移動・ジャンプ実装&#10;UIとスコア管理の実装" data-field="role"></textarea>
+            </label>
+
+            <label class="form-field">
+              <span>苦労したところ・解決策</span>
+              <textarea rows="3" placeholder="開発中に詰まった点や工夫した点" data-field="challenge"></textarea>
+            </label>
+
+            <div class="form-grid">
+              <label class="form-field">
+                <span>プレイ画像ファイル（複数選択可）</span>
+                <input type="file" accept="image/*" multiple data-field="imageFiles">
+              </label>
+              <label class="form-field">
+                <span>プレイ動画パス / URL（任意）</span>
+                <input type="text" placeholder="例：assets/videos/my-game.mp4" data-field="videoUrl">
+              </label>
+            </div>
+
+            <label class="form-field">
+              <span>Webで遊べるゲームのURL / パス（任意）</span>
+              <input type="text" placeholder="例：games/chrono-blade.html や WebGLビルドのパス" data-field="playUrl">
+            </label>
+
+            <div class="game-editor-actions">
+              <button type="submit" class="btn-launch" style="flex: 0 0 auto;">保存する</button>
+              <button type="button" class="btn-ghost" data-close-game-editor>キャンセル</button>
+            </div>
+          </form>
+        </div>
+
+        <p class="games-empty" data-games-empty>
+          現在、作成したゲームの概要は未登録です。右上の「＋ ゲームを追加する」ボタン、またはHTML内のテンプレートから後から追加・変更できます。
+        </p>
+
+        <section class="games-stack" data-games-stack aria-label="制作ゲーム一覧">
+          <!--
+            ▼ HTMLに直接ゲーム概要を追加したい場合は、以下の <article> をコピーしてコメントを外してください ▼
+            <article class="game-card" id="game-sample" data-game-card>
+              <div class="game-media">
+                <div class="media-tabs">
+                  <div class="media-tab-group" role="tablist" aria-label="メディア表示切り替え">
+                    <button type="button" class="media-tab is-active" data-media-tab="image">プレイ画像</button>
+                    <button type="button" class="media-tab" data-media-tab="video">プレイ動画</button>
+                  </div>
+                  <span class="section-note">画像クリックで拡大</span>
+                </div>
+                <div class="media-stage">
+                  <div class="media-panel is-active" data-media-panel="image">
+                    <img src="assets/images/game1-screen1.svg" alt="プレイ画面" data-main-screenshot data-zoomable data-caption="ゲームタイトル — プレイ画面">
+                  </div>
+                  <div class="media-panel" data-media-panel="video">
+                    <video controls preload="metadata" poster="assets/images/game1-screen1.svg">
+                      <source src="assets/videos/sample.mp4" type="video/mp4">
+                    </video>
+                  </div>
+                </div>
+                <div class="game-launch-bar">
+                  <button type="button" class="btn-launch" data-launch-game="games/chrono-blade.html" data-launch-title="ゲームタイトル">
+                    ▶ Webでゲームを起動
+                  </button>
+                  <a href="games/chrono-blade.html" target="_blank" rel="noopener noreferrer" class="btn-external">
+                    別タブで開く ↗
+                  </a>
+                </div>
+              </div>
+              <div class="game-body">
+                <header class="game-header">
+                  <div class="game-meta-tags">
+                    <span class="tag">Unity / C#</span>
+                    <span class="tag tag-purple">個人制作</span>
+                  </div>
+                  <h2 class="game-title">ゲームタイトル</h2>
+                </header>
+                <div class="game-block">
+                  <h3>ゲーム内容概要</h3>
+                  <p>ここにゲーム内容の概要を記入します。</p>
+                </div>
+                <div class="game-block">
+                  <h3>自分がかかわったところ</h3>
+                  <ul>
+                    <li>担当箇所1</li>
+                    <li>担当箇所2</li>
+                  </ul>
+                </div>
+                <div class="game-block">
+                  <h3>苦労したところ・解決策</h3>
+                  <p>ここに苦労したところと解決策を記入します。</p>
+                </div>
+              </div>
+            </article>
+          -->
+        </section>
+      </section>
+
+      <nav class="page-pager" aria-label="前後ページへの移動">
+        <a href="index.html" class="pager-btn">← 戻る：1. 自己紹介・学歴</a>
+        <a href="hobbies.html" class="pager-btn is-primary">次へ：3. 趣味・好きなゲーム →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    &copy; 2026 安見 萌那 Portfolio — Page 2/3: 作成したゲームの概要について
+  </footer>
+
+  <!-- 画像拡大モーダル -->
+  <div class="lightbox" data-lightbox aria-hidden="true" role="dialog" aria-modal="true" aria-label="画像プレビュー">
+    <div class="lightbox-content">
+      <div class="lightbox-bar">
+        <p class="lightbox-caption" data-lightbox-caption></p>
+        <button type="button" class="lightbox-close" data-lightbox-close>閉じる ✕</button>
+      </div>
+      <img class="lightbox-img" src="" alt="" data-lightbox-img>
+    </div>
+  </div>
+
+  <!-- Webゲーム起動モーダル -->
+  <div class="game-player-modal" data-game-modal aria-hidden="true" role="dialog" aria-modal="true" aria-label="Webゲームプレイヤー">
+    <div class="game-player-content">
+      <div class="game-player-bar">
+        <p class="game-player-title" data-game-modal-title>Webゲームプレイ</p>
+        <div class="game-player-actions">
+          <button type="button" class="lightbox-close" data-game-modal-reload>再起動</button>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="lightbox-close" data-game-modal-external>別タブで開く ↗</a>
+          <button type="button" class="lightbox-close" data-game-modal-close>閉じる ✕</button>
+        </div>
+      </div>
+      <iframe
+        class="game-player-frame"
+        data-game-modal-frame
+        src="about:blank"
+        title="Webゲーム画面"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
